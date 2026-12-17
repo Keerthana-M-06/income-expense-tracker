@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoneyMate – Personal Finance Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-icon" aria-hidden="true">&#10022;</div>
+      <div class="brand-text">
+        <h1 class="brand-name">MoneyMate</h1>
+        <p class="brand-subtitle">Personal Finance Tracker</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="current-date" id="currentDate" aria-label="Today's date"></div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <span class="icon-sun" aria-hidden="true">&#9728;</span>
+        <span class="icon-moon" aria-hidden="true">&#9790;</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="app-main">
+
+    <!-- Summary Cards -->
+    <section class="summary-section" aria-label="Financial summary">
+
+      <div class="summary-card card--income">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+            <polyline points="17 6 23 6 23 12"></polyline>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-label">Total Income</p>
+          <p class="card-amount" id="totalIncome">&#8377;0.00</p>
+          <p class="card-meta" id="incomeCount">0 transactions</p>
+        </div>
+      </div>
+
+      <div class="summary-card card--expense">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline>
+            <polyline points="17 18 23 18 23 12"></polyline>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-label">Total Expenses</p>
+          <p class="card-amount" id="totalExpenses">&#8377;0.00</p>
+          <p class="card-meta" id="expenseCount">0 transactions</p>
+        </div>
+      </div>
+
+      <div class="summary-card card--balance">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-label">Current Balance</p>
+          <p class="card-amount" id="currentBalance">&#8377;0.00</p>
+          <p class="card-meta">Income &minus; Expenses</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Content Grid -->
+    <div class="content-grid">
+
+      <!-- Left column: Form + Category Breakdown -->
+      <aside class="left-column">
+
+        <!-- Add / Edit Form -->
+        <section class="form-section" aria-labelledby="formTitle">
+          <div class="section-header">
+            <h2 class="section-title" id="formTitle">Add Transaction</h2>
+          </div>
+
+          <form id="transactionForm" class="transaction-form" novalidate>
+
+            <div class="form-group">
+              <label for="description" class="form-label">Description</label>
+              <input type="text" id="description" name="description" class="form-input"
+                placeholder="e.g. Monthly salary" maxlength="80" autocomplete="off"
+                aria-required="true" aria-describedby="descError" />
+              <span class="form-error" id="descError" role="alert" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="amount" class="form-label">Amount (&#8377;)</label>
+              <input type="number" id="amount" name="amount" class="form-input"
+                placeholder="0.00" min="0.01" step="0.01"
+                aria-required="true" aria-describedby="amountError" />
+              <span class="form-error" id="amountError" role="alert" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="type" class="form-label">Transaction Type</label>
+              <select id="type" name="type" class="form-input form-select"
+                aria-required="true" aria-describedby="typeError">
+                <option value="" disabled selected>Select type&hellip;</option>
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
+              </select>
+              <span class="form-error" id="typeError" role="alert" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="category" class="form-label">Category</label>
+              <select id="category" name="category" class="form-input form-select"
+                aria-required="true" aria-describedby="categoryError" disabled>
+                <option value="" disabled selected>Select type first&hellip;</option>
+              </select>
+              <span class="form-error" id="categoryError" role="alert" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="date" class="form-label">Date</label>
+              <input type="date" id="date" name="date" class="form-input"
+                aria-required="true" aria-describedby="dateError" />
+              <span class="form-error" id="dateError" role="alert" aria-live="polite"></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary" id="submitBtn">
+                <span class="btn-icon" aria-hidden="true">&#43;</span>
+                <span id="submitBtnText">Add Transaction</span>
+              </button>
+              <button type="button" class="btn btn--ghost" id="cancelEditBtn" style="display:none;">
+                Cancel
+              </button>
+            </div>
+
+          </form>
+        </section>
+
+        <!-- Category Breakdown -->
+        <section class="category-section" id="categorySection" aria-labelledby="catTitle" style="display:none;">
+          <div class="section-header">
+            <h2 class="section-title" id="catTitle">Category Breakdown</h2>
+          </div>
+          <div id="categoryChart" class="category-chart" aria-label="Category spending breakdown"></div>
+        </section>
+
+      </aside>
+
+      <!-- Right column: History -->
+      <section class="history-section" aria-labelledby="historyTitle">
+        <div class="section-header">
+          <h2 class="section-title" id="historyTitle">Transaction History</h2>
+          <button class="btn btn--outline btn--sm" id="exportCsvBtn" aria-label="Export transactions as CSV">
+            <span aria-hidden="true">&#8659;</span> Export CSV
+          </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters" role="group" aria-label="Filter and sort transactions">
+
+          <div class="filter-group">
+            <label for="filterType" class="filter-label">Type</label>
+            <select id="filterType" class="filter-select">
+              <option value="All">All Types</option>
+              <option value="Income">Income</option>
+              <option value="Expense">Expense</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterCategory" class="filter-label">Category</label>
+            <select id="filterCategory" class="filter-select">
+              <option value="All">All Categories</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="sortOrder" class="filter-label">Sort By</label>
+            <select id="sortOrder" class="filter-select">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="highest">Highest Amount</option>
+              <option value="lowest">Lowest Amount</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- List -->
+        <div id="transactionList" class="transaction-list" aria-live="polite"></div>
+
+      </section>
+
+    </div><!-- /content-grid -->
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="app-footer">
+    <p>MoneyMate &copy; <span id="footerYear"></span> &mdash; She Builds Milestone Project 1</p>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
