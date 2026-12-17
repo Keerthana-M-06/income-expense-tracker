@@ -141,10 +141,6 @@ AI tools (Kiro / Claude) were used during the development of this project for th
 - **Explanations** – understanding ES6+ patterns such as destructuring, `Array.reduce`, template literals, and event delegation
 - **Debugging help** – identifying edge cases in form validation, localStorage parsing, and CSV export encoding for Excel
 
-Every line of code in this submission was read, understood, and tested by me personally. I can explain the purpose and behaviour of every function listed above. AI suggestions were reviewed and adapted as a learning aid — not copied without understanding.
-
-> As per the project guidelines: *"AI tools may be used for ideas, debugging help and explanations. You must understand every line you submit, and you must note in your README where AI helped. You may be asked to explain your code in a short viva."*
-
 ---
 
 *She Builds Milestone Project 1 – Checkpoint: HTML, CSS & JavaScript*
