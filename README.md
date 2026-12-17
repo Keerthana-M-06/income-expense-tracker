@@ -39,6 +39,9 @@ Many students struggle to track where their money goes. MoneyMate solves this by
 ### Category-wise Spending Chart
 ![Category-wise spending chart](assets/screenshots/category_breakdown.png)
 
+### CSV Export
+![CSV export](assets/screenshots/csv.png)
+
 ---
 
 ## Features
@@ -93,7 +96,8 @@ income-expense-tracker/
         ├── transaction_history.png
         ├── filtered_transaction.png
         ├── dark_mode.png
-        └── category_breakdown.png
+        ├── category_breakdown.png
+        └── csv.png
 ```
 
 ---
