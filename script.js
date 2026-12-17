@@ -30,7 +30,7 @@
 /** Categories available for each transaction type */
 const CATEGORIES = {
   Income:  ['Salary', 'Allowance', 'Freelance', 'Business', 'Gift', 'Other'],
-  Expense: ['Food', 'Travel', 'Shopping', 'Education', 'Bills', 'Entertainment', 'Health', 'Other'],
+  Expense: ['Food', 'Grocery', 'Travel', 'Shopping', 'Education', 'Bills', 'Entertainment', 'Health', 'Other'],
 };
 
 /** Currency symbol used throughout the UI */
@@ -480,52 +480,56 @@ const updateCategoryFilter = () => {
 
 /**
  * renderCategoryChart()
- * Groups expense transactions by category and renders
- * proportional bars using only HTML & CSS.
+ * Shows two bars: total Income vs total Expenses.
+ * Bars are scaled relative to whichever is larger.
  */
 const renderCategoryChart = () => {
   const chartEl   = document.getElementById('categoryChart');
   const sectionEl = document.getElementById('categorySection');
 
-  /* Only show expense breakdown */
-  const expenses = state.transactions.filter(t => t.type === 'Expense');
-
-  if (expenses.length === 0) {
+  if (state.transactions.length === 0) {
     sectionEl.style.display = 'none';
     return;
   }
   sectionEl.style.display = 'block';
 
-  /* Sum amounts per category using reduce */
-  const totals = expenses.reduce((acc, { category, amount }) => {
-    acc[category] = (acc[category] || 0) + amount;
-    return acc;
-  }, {});
+  /* Sum all income and all expenses */
+  const totalIncome = state.transactions
+    .filter(t => t.type === 'Income')
+    .reduce((sum, t) => sum + t.amount, 0);
 
-  /* Find maximum for scaling the bars */
-  const maxAmount = Math.max(...Object.values(totals));
+  const totalExpenses = state.transactions
+    .filter(t => t.type === 'Expense')
+    .reduce((sum, t) => sum + t.amount, 0);
 
-  /* Sort categories by amount descending */
-  const sorted = Object.entries(totals).sort(([, a], [, b]) => b - a);
+  /* Scale bars relative to the larger of the two */
+  const max = Math.max(totalIncome, totalExpenses, 1);
+  const incomePct  = (totalIncome   / max) * 100;
+  const expensePct = (totalExpenses / max) * 100;
 
-  chartEl.innerHTML = '';
-
-  sorted.forEach(([cat, total]) => {
-    const pct = maxAmount > 0 ? (total / maxAmount) * 100 : 0;
-    const row = document.createElement('div');
-    row.className = 'cat-row';
-    row.innerHTML = `
+  chartEl.innerHTML = `
+    <div class="cat-row">
       <div class="cat-row-header">
-        <span class="cat-name">${escapeHTML(cat)}</span>
-        <span class="cat-amount">${formatCurrency(total)}</span>
+        <span class="cat-name">Income</span>
+        <span class="cat-amount cat-amount--income">${formatCurrency(totalIncome)}</span>
       </div>
       <div class="cat-bar-track" role="progressbar"
-           aria-valuenow="${pct.toFixed(0)}" aria-valuemin="0" aria-valuemax="100"
-           aria-label="${cat}: ${formatCurrency(total)}">
-        <div class="cat-bar-fill" style="width: ${pct}%"></div>
-      </div>`;
-    chartEl.appendChild(row);
-  });
+           aria-valuenow="${incomePct.toFixed(0)}" aria-valuemin="0" aria-valuemax="100"
+           aria-label="Total Income: ${formatCurrency(totalIncome)}">
+        <div class="cat-bar-fill cat-bar-fill--income" style="width: ${incomePct}%"></div>
+      </div>
+    </div>
+    <div class="cat-row">
+      <div class="cat-row-header">
+        <span class="cat-name">Expenses</span>
+        <span class="cat-amount cat-amount--expense">${formatCurrency(totalExpenses)}</span>
+      </div>
+      <div class="cat-bar-track" role="progressbar"
+           aria-valuenow="${expensePct.toFixed(0)}" aria-valuemin="0" aria-valuemax="100"
+           aria-label="Total Expenses: ${formatCurrency(totalExpenses)}">
+        <div class="cat-bar-fill cat-bar-fill--expense" style="width: ${expensePct}%"></div>
+      </div>
+    </div>`;
 };
 
 /* =====================================================

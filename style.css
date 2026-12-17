@@ -518,6 +518,42 @@ a {
   transition: width 0.5s ease;
 }
 
+/* Expense bars = red, Income bars = green */
+.cat-bar-fill--expense {
+  background: linear-gradient(90deg, var(--clr-expense), #f87171);
+}
+
+.cat-bar-fill--income {
+  background: linear-gradient(90deg, var(--clr-income), #4ade80);
+}
+
+/* Group labels inside the chart */
+.cat-group-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-top: 0.5rem;
+  margin-bottom: 0.1rem;
+  padding: 2px 8px;
+  border-radius: 99px;
+  display: inline-block;
+}
+
+.cat-group-label--expense {
+  background: var(--clr-expense-bg);
+  color: var(--clr-expense);
+}
+
+.cat-group-label--income {
+  background: var(--clr-income-bg);
+  color: var(--clr-income);
+}
+
+/* Amount colour per type */
+.cat-amount--expense { color: var(--clr-expense); }
+.cat-amount--income  { color: var(--clr-income); }
+
 /* ─────────────────────────────────────────────────────
    8. TRANSACTION HISTORY
 ───────────────────────────────────────────────────── */
